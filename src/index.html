@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黒猫の倉庫</title>
+<meta name="description" content="天体写真と写真整理の Mac 用ソフト、Web ツール、調べものの本棚をまとめた倉庫です。">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2f4378">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="outside">
+  <div class="moon" aria-hidden="true"></div>
+  {{SITTING}}
+  <div class="house">
+    <div class="roof" aria-hidden="true"></div>
+    <div class="wall">
+      <span class="mark">{{MARK}}</span>
+      <h1>黒猫の倉庫</h1>
+      <p class="lead">窓の向こうは Web サイト、中の箱は Mac のソフトです。</p>
+      <nav aria-label="Web サイト">
+        <ul class="doors">{{DOORS}}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="street">{{PORTER}}</div>
+</header>
+
+<main class="inside">
+  <section class="store" aria-labelledby="h-apps">
+    <div class="store-head">
+      <h2 id="h-apps">ソフトの棚</h2>
+      <p>荷札を押すと、いちばん新しい版をダウンロードします。中身は <span id="checked">{{CHECKED}}</span> に確かめました。</p>
+    </div>
+    <ul class="rack">{{APPS}}
+    </ul>
+  </section>
+
+  <section class="store store-small" aria-labelledby="h-scripts">
+    <div class="store-head">
+      <h2 id="h-scripts">小物の棚</h2>
+      <p>ちょっとした手間を減らす、小さなスクリプトです。</p>
+    </div>
+    <div class="with-cat">
+      <ul class="rack">{{SCRIPTS}}
+      </ul>
+      {{NAPPER}}
+    </div>
+  </section>
+
+  <section class="howto" aria-labelledby="h-first">
+    <h2 id="h-first">「開けません」と出たら</h2>
+    <p>ここのソフトは Apple の公証を受けていないので、ダウンロードしたままだと Mac が止めます。こわれているわけではありません。</p>
+    <dl>
+      <div><dt>「かんたんインストーラ」が入っているもの</dt>
+      <dd>ダブルクリックして、開いた画面の上にある ▶（実行）を押します。アプリケーションフォルダに入り、そのまま起動します。</dd></div>
+      <div><dt>「Gatekeeper解除」が入っているもの</dt>
+      <dd>先にアプリをアプリケーションフォルダに入れます。それからダブルクリックして、▶（実行）を押します。</dd></div>
+      <div><dt>ターミナルを使うもの</dt>
+      <dd>「くわしい説明」にある1行を、ターミナルに貼りつけて実行します。</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer><span class="paw">{{PAW}}</span><p>黒猫の倉庫</p></footer>
+<script src="releases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "sites": [
+    {
+      "id": "claude-geocat-work",
+      "name": "調べものの本棚",
+      "text": "海岸や霧、森、レンガの調べものをまとめた本とレポートを、ブラウザで読めます。",
+      "url": "https://geology-cat.github.io/claude-geocat-work/",
+      "scene": "books"
+    },
+    {
+      "id": "moon-crater-ja",
+      "name": "月面クレーター",
+      "text": "月の写真をのせると、クレーターや海の名前を日本語で書き込みます。",
+      "url": "https://geology-cat.github.io/moon-crater-ja/",
+      "scene": "moon"
+    },
+    {
+      "id": "astroweather",
+      "name": "AstroWeather",
+      "text": "今夜は晴れそうか、暗い時間はいつかを、場所ごとに見くらべられます。",
+      "url": "https://geology-cat.github.io/astroweather/",
+      "scene": "weather"
+    }
+  ],
+  "apps": [
+    {
+      "id": "photoviewer",
+      "name": "PhotoViewer",
+      "text": "フォルダの写真と動画をすばやく見わたして、★をつけて選べます。RAW も、撮影の記録も見られます。",
+      "icon": "photoviewer.png",
+      "repo": "Geology-cat/PhotoViewer",
+      "firstRun": "かんたんインストーラ",
+      "downloads": [
+        { "label": "通常版", "os": "macOS 15 以降", "file": "PhotoViewer-{version}.dmg" },
+        { "label": "レガシー版", "os": "macOS 10.12 以降（Intel）", "file": "PhotoViewerLegacy-{version}.dmg", "legacy": true }
+      ]
+    },
+    {
+      "id": "lunastack",
+      "name": "LunaStack",
+      "text": "月や惑星の動画から写りのいいコマを選んで重ね、くっきり仕上げます。月面のモザイク合成もできます。",
+      "icon": "lunastack.png",
+      "repo": "Geology-cat/LunaStack",
+      "firstRun": "かんたんインストーラ",
+      "downloads": [
+        { "os": "macOS 10.12.6 以降", "file": "LunaStack-{version}.dmg" }
+      ]
+    },
+    {
+      "id": "macstarstacker",
+      "name": "MacStarStacker",
+      "text": "星空と地上の風景を別々に位置合わせして、1枚に重ねます。星の光跡をつなぐ比較明合成もできます。",
+      "icon": "macstarstacker.png",
+      "repo": "Geology-cat/MacStarStacker",
+      "firstRun": "かんたんインストーラ",
+      "downloads": [
+        { "label": "新しい Mac 用", "os": "macOS {n} 以降", "file": "MacStarStacker-{version}-macOS{n}-Universal.dmg" },
+        { "label": "古い Mac 用", "os": "macOS 10.{n} 以降", "file": "MacStarStacker-{version}-macOS10.{n}-Universal.dmg", "legacy": true }
+      ]
+    },
+    {
+      "id": "astronomy-desktop-widget",
+      "name": "天文情報ウィジェット",
+      "text": "日の出や月の出、月齢、空がいちばん暗い時間帯を、デスクトップにいつも出しておけます。",
+      "icon": "astronomy-desktop-widget.svg",
+      "repo": "Geology-cat/astronomy-desktop-widget",
+      "firstRun": "Gatekeeper解除",
+      "downloads": [
+        { "label": "通常版", "os": "macOS 13 以降", "file": "AstronomyDesktopWidget-{version}.dmg" },
+        { "label": "レガシー版", "os": "macOS 10.12〜12（Intel）", "file": "AstronomyDesktopWidget-Legacy-{version}.dmg", "legacy": true }
+      ]
+    },
+    {
+      "id": "rawhdr-composer",
+      "name": "RawHDR Composer",
+      "text": "明るさを変えて撮った RAW を、RAW のまま1枚の HDR にまとめます。仕上げは Lightroom でできます。",
+      "icon": "rawhdr-composer.png",
+      "repo": "Geology-cat/RawHDR-Composer",
+      "firstRun": "かんたんインストーラ",
+      "downloads": [
+        { "os": "macOS 10.12.6 以降", "file": "RawHDR-Composer-{version}.dmg" }
+      ]
+    },
+    {
+      "id": "solar-system-sim",
+      "name": "太陽系シミュレーター",
+      "text": "好きな日時の惑星の並びを、上から見下ろせます。水星と金星の満ち欠けや、最大離角の時刻もわかります。",
+      "icon": "solar-system-sim.png",
+      "repo": "Geology-cat/solar-system-sim",
+      "firstRun": "Gatekeeper解除",
+      "downloads": [
+        { "os": "macOS 10.12 以降", "file": "SolarSystemSim.dmg" }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "photo-folder-icon-maker",
+      "name": "写真フォルダ作成",
+      "text": "写真をのせると、その写真がアイコンになった新しいフォルダを作ります。撮影ごとの整理に。",
+      "icon": "photo-folder-icon-maker.svg",
+      "repo": "Geology-cat/photo-folder-icon-maker",
+      "firstRun": "ターミナル",
+      "downloads": [
+        { "os": "macOS", "file": "PhotoFolderMaker-{version}-macOS.zip" }
+      ]
+    }
+  ]
+}
