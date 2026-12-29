@@ -15,7 +15,7 @@ body {
   font: 500 17px/1.75 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", sans-serif;
   overflow-x: hidden;
 }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 svg { display: block; }
 a { color: inherit; }
@@ -76,6 +76,15 @@ h1 { font: 400 88px/1.15 var(--hand); letter-spacing: .06em; text-indent: .06em;
 h2 { font: 400 42px/1.3 var(--hand); margin-right: 28px; }
 .store-head p { flex: 1 1 24em; }
 .rack { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; border: solid var(--wood-dark); border-width: 0 14px; }
+/* ジャンルの看板。棚の上の段から、ひもで下がっている */
+.racks { margin-top: 8px; }
+.racks .rack { margin-top: 0; border-width: 0; }
+.genre { position: relative; border: solid var(--wood-dark); border-width: 0 14px; }
+.sign { position: absolute; z-index: 1; top: 20px; left: 34px; padding: 3px 24px 4px; background: var(--wood); color: var(--paper); font: 400 24px/1.4 var(--hand); letter-spacing: .04em; }
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 20px; background: var(--ink-soft); }
+.sign::before { left: 18px; }
+.sign::after { right: 18px; }
+.genre .bay { padding-top: 104px; }
 .bay { position: relative; display: flex; padding: 92px 22px 22px; }
 .bay::after { /* 棚板 */
   content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 22px;
@@ -88,7 +97,7 @@ h2 { font: 400 42px/1.3 var(--hand); margin-right: 28px; }
 .box::after { right: 0; background: #cd9a5a; -webkit-clip-path: polygon(0 100%, 100% 100%, 100% 0, 12% 0); clip-path: polygon(0 100%, 100% 100%, 100% 0, 12% 0); transform: skewX(-24deg); transform-origin: 100% 100%; }
 .box-head { display: flex; align-items: center; }
 .box-head img { flex: none; width: 88px; height: 88px; margin-right: 18px; }
-h3 { font: 400 29px/1.25 var(--hand); }
+.box-name { font: 400 29px/1.25 var(--hand); }
 .stamp { flex: none; align-self: flex-start; width: 38px; margin-left: auto; color: var(--kraft-dark); transform: rotate(14deg); }
 .box-text { margin: 14px 0 18px; }
 .tags { margin-top: auto; }
@@ -112,8 +121,9 @@ h3 { font: 400 29px/1.25 var(--hand); }
 .box-foot { color: var(--ink-soft); font-size: 15px; font-weight: 700; }
 .box-foot a { color: var(--cat); }
 
-.cat-peek { position: absolute; z-index: 0; top: 0; right: 70px; width: 126px; }
-.cat-sleep { position: absolute; z-index: 2; top: 8px; right: 50px; width: 172px; }
+.cat-peek { position: absolute; z-index: 0; top: 12px; right: 70px; width: 126px; }
+.cat-sleep { position: absolute; z-index: 2; top: 20px; right: 50px; width: 172px; }
+@media (min-width: 981px) { .genre .bay:last-child:nth-child(odd)::after { right: -100%; } }
 .store-small .rack { grid-template-columns: 1fr; }
 .with-cat { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
 .cat-napper { width: 300px; margin: 0 auto; }
@@ -168,11 +178,12 @@ footer { display: flex; align-items: center; justify-content: center; margin-top
   .inside { padding: 48px 14px 20px; }
   .store-head { display: block; padding: 0 6px; }
   h2 { font-size: 36px; }
-  .rack { border-width: 0 8px; }
+  .rack, .genre { border-width: 0 8px; }
+  .sign { left: 20px; font-size: 22px; }
   .bay { padding: 88px 10px 22px; }
   .box { padding: 24px 16px 14px; }
   .box-head img { width: 64px; height: 64px; margin-right: 12px; }
-  h3 { font-size: 24px; font-size: min(5.4vw, 27px); }
+  .box-name { font-size: 24px; font-size: min(5.4vw, 27px); }
   .stamp { display: none; }
   .box::before { transform: skewX(12deg); }
   .box::after { transform: skewX(-12deg); }

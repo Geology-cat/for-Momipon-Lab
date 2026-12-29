@@ -14,7 +14,7 @@ function check(items) {
   const wrong = [];
   const seen = new Set();
   const need = (it, keys) => keys.forEach((k) => { if (!it[k]) wrong.push(`${it.id || it.name || '名前のない項目'}: ${k} がありません`); });
-  for (const key of ['sites', 'apps', 'scripts']) if (!Array.isArray(items[key])) wrong.push(`${key} がありません`);
+  for (const key of ['sites', 'genres', 'apps', 'scripts']) if (!Array.isArray(items[key])) wrong.push(`${key} がありません`);
   if (wrong.length) throw new Error(wrong.join('\n'));
   for (const it of [...items.sites, ...items.apps, ...items.scripts]) {
     if (seen.has(it.id)) wrong.push(`${it.id}: id が重なっています`);
@@ -24,6 +24,9 @@ function check(items) {
     need(d, ['id', 'name', 'text', 'url', 'scene']);
     if (!/^https:\/\//.test(d.url || '')) wrong.push(`${d.id}: url は https:// から書いてください`);
     if (!art.scenes.includes(d.scene)) wrong.push(`${d.id}: scene は ${art.scenes.join(' / ')} のどれかです`);
+  }
+  for (const a of items.apps) {
+    if (!items.genres.includes(a.genre)) wrong.push(`${a.id}: genre は ${items.genres.join(' / ')} のどれかです（新しいジャンルは genres に足してください）`);
   }
   for (const a of [...items.apps, ...items.scripts]) {
     need(a, ['id', 'name', 'text', 'icon', 'repo']);
@@ -77,7 +80,7 @@ const FIRST = {
   'ターミナル': '初回だけ、ターミナルでの操作がいります。',
 };
 
-function boxHtml(item, hits, extra) {
+function boxHtml(item, hits, extra, h = 'h3') {
   const first = item.firstRun ? (FIRST[item.firstRun] || item.firstRun) : '';
   return `
         <li class="bay" id="${esc(item.id)}">
@@ -85,7 +88,7 @@ function boxHtml(item, hits, extra) {
           <article class="box" data-repo="${esc(item.repo)}">
             <div class="box-head">
               <img src="images/${esc(item.icon)}" alt="" width="88" height="88">
-              <h3>${esc(item.name)}</h3>
+              <${h} class="box-name">${esc(item.name)}</${h}>
               <span class="stamp">${art.paw}</span>
             </div>
             <p class="box-text">${esc(item.text)}</p>
@@ -115,6 +118,17 @@ async function main() {
 
   /* ねこの居場所は並び順で決まるので、荷物を足しても手を入れなくてよい */
   const extras = [art.cat('peeking', 'cat-peek'), '', '', art.cat('sleeping', 'cat-sleep')];
+  let place = 0;
+  const shelves = items.genres.map((genre) => {
+    const apps = items.apps.filter((a) => a.genre === genre);
+    if (!apps.length) return '';
+    return `
+    <section class="genre">
+      <h3 class="sign">${esc(genre)}</h3>
+      <ul class="rack">${apps.map((a) => boxHtml(a, hits[a.id], extras[place++ % 6] || '', 'h4')).join('')}
+      </ul>
+    </section>`;
+  });
   const now = new Date();
   const jst = new Date(now.getTime() + 9 * 3600 * 1000).toISOString();
   const fill = {
@@ -123,7 +137,7 @@ async function main() {
     SITTING: art.cat('sitting', 'cat-roof'),
     PORTER: art.cat('porter', 'cat-porter'),
     DOORS: items.sites.map(doorHtml).join(''),
-    APPS: items.apps.map((a, i) => boxHtml(a, hits[a.id], extras[i % 6] || '')).join(''),
+    APPS: shelves.join(''),
     SCRIPTS: items.scripts.map((a) => boxHtml(a, hits[a.id])).join(''),
     NAPPER: art.cat('sleeping', 'cat-napper'),
     CHECKED: `${Kura.day(now.toISOString())} ${jst.slice(11, 16)}`,
