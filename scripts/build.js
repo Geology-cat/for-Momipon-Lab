@@ -77,6 +77,7 @@ function tagHtml(item, d, hit) {
 const FIRST = {
   'かんたんインストーラ': '初回は、中の「かんたんインストーラ」を使います。',
   'Gatekeeper解除': '初回は、中の「Gatekeeper解除」を使います。',
+  '初回起動準備': '初回は、中の「初回起動準備」を使います。',
   'ターミナル': '初回だけ、ターミナルでの操作がいります。',
 };
 
@@ -118,6 +119,7 @@ async function main() {
 
   /* ねこの居場所は並び順で決まるので、荷物を足しても手を入れなくてよい */
   const extras = [art.cat('peeking', 'cat-peek'), '', '', art.cat('sleeping', 'cat-sleep')];
+  /* 箱が奇数の段は右半分があくので、そこにねこが座る（広い画面だけ） */
   let place = 0;
   const shelves = items.genres.map((genre) => {
     const apps = items.apps.filter((a) => a.genre === genre);
@@ -126,7 +128,7 @@ async function main() {
     <section class="genre">
       <h3 class="sign">${esc(genre)}</h3>
       <ul class="rack">${apps.map((a) => boxHtml(a, hits[a.id], extras[place++ % 6] || '', 'h4')).join('')}
-      </ul>
+      </ul>${apps.length % 2 ? art.cat('sitting', 'cat-shelf') : ''}
     </section>`;
   });
   const now = new Date();

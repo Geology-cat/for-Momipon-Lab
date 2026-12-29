@@ -22,7 +22,7 @@
       "scene": "weather"
     }
   ],
-  "genres": ["写真", "天体写真", "天文"],
+  "genres": ["写真", "天体写真", "天文", "書類"],
   "apps": [
     {
       "id": "photoviewer",
@@ -97,6 +97,18 @@
       "firstRun": "Gatekeeper解除",
       "downloads": [
         { "os": "macOS 10.12 以降", "file": "SolarSystemSim.dmg" }
+      ]
+    },
+    {
+      "id": "pdfbinder",
+      "name": "PDFBinder",
+      "genre": "書類",
+      "text": "画像と PDF をまとめて、1つの PDF にします。順番はドラッグで入れかえられます。",
+      "icon": "pdfbinder.svg",
+      "repo": "Geology-cat/pdfbinder",
+      "firstRun": "初回起動準備",
+      "downloads": [
+        { "os": "macOS 14 以降", "file": "PDFBinder-{version}.dmg" }
       ]
     }
   ],
