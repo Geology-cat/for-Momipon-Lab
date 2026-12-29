@@ -1,5 +1,7 @@
 # 黒猫の倉庫
 
+**[黒猫の倉庫を開く](https://geology-cat.github.io/for-Momipon-Lab/)**
+
 Web サイトへのリンクと、Mac 用ソフトの最新版のダウンロードを1ページにまとめたサイトです。
 載っているものは、すべて `items.json` に書いてあります。
 
